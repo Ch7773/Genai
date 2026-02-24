@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Saree Try On - Half Selfie to Full Body</title>
+</head>
+<body>
+
+<h2>Camera Capture</h2>
+
+<video id="video" width="400" autoplay></video>
+<br>
+<button type="button" id="capture">Capture Photo</button>
+
+<canvas id="canvas" style="display:none;"></canvas>
+
+<hr>
+
+<form method="POST">
+
+    <!-- Hidden captured image -->
+    <input type="hidden" name="image_data" id="image_data">
+
+    <h3>Enter Measurements</h3>
+
+    <label>Height (cm):</label>
+    <input type="number" name="height" required>
+    <br><br>
+
+    <label>Bust (cm):</label>
+    <input type="number" name="bust" required>
+    <br><br>
+
+    <label>Waist (cm):</label>
+    <input type="number" name="waist" required>
+    <br><br>
+
+    <label>Hip (cm):</label>
+    <input type="number" name="hip" required>
+    <br><br>
+
+    <h3>Select Saree</h3>
+    <select name="saree">
+        <option value="saree1.png">Saree 1</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Generate Full Image</button>
+
+</form>
+
+<script>
+const video = document.getElementById('video');
+const canvas = document.getElementById('canvas');
+const captureBtn = document.getElementById('capture');
+const imageDataInput = document.getElementById('image_data');
+
+// Start camera
+navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+        video.srcObject = stream;
+    })
+    .catch(error => {
+        alert("Camera not available.");
+    });
+
+// Capture photo
+captureBtn.addEventListener('click', function () {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const context = canvas.getContext('2d');
+    context.drawImage(video, 0, 0);
+
+    const dataURL = canvas.toDataURL('image/jpeg', 0.5);
+    imageDataInput.value = dataURL;
+
+    alert("Photo Captured Successfully!");
+});
+</script>
+
+</body>
+</html>
